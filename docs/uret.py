@@ -4,16 +4,15 @@ os.chdir(os.path.dirname(os.path.abspath(__file__)))
 if len(sys.argv)<2 or '@' not in sys.argv[1]:sys.exit('E-posta gerekli: python3 docs/uret.py eposta@adres.com')
 M=html.escape(sys.argv[1]);A=f'<a href="mailto:{M}">{M}</a>'
 G='https://policies.google.com/technologies/partner-sites'
-CSS='''*{box-sizing:border-box}body{margin:0;background:#fff6e6;color:#2a1512;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}header{background:#2a1512;color:#fff6e6;padding:20px}header>div,main,footer{max-width:720px;margin:auto}header>div{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center}header a{color:#fff6e6;padding:8px 0}header b{font-size:22px;color:#ffc533;margin-right:auto}main{padding:24px 20px 48px}h1{font-size:32px;line-height:1.2;margin:16px 0}h2{font-size:21px;margin:28px 0 6px}a{color:#a32512}footer{padding:0 20px 40px;font-size:15px}button{font:inherit;font-weight:700;border:0;border-radius:6px;background:#d8391f;color:#fff;padding:10px 16px;min-height:44px;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #ffc533;outline-offset:2px}html[lang=tr] [lang=en],html[lang=en] [lang=tr]{display:none}img{max-width:100%;height:auto;border-radius:8px}'''
-JS='''const d=document.documentElement,s=l=>{d.lang=l;document.querySelector('#dil').textContent=l==='tr'?'English':'Türkçe';document.title=d.dataset[l];try{localStorage.dil=l}catch{}};let l;try{l=localStorage.dil}catch{}s(new URLSearchParams(location.search).get('lang')||l||((navigator.language||'tr').startsWith('tr')?'tr':'en'));document.querySelector('#dil').onclick=()=>s(d.lang==='tr'?'en':'tr')'''
-N=[('gizlilik.html','Gizlilik','Privacy'),('destek.html','Destek','Support'),('reklam-bildir.html','Reklam bildir','Report an ad')]
+JS='''const d=document.documentElement,q=s=>document.querySelector(s),s=l=>{d.lang=l;q('#dil').textContent=l==='tr'?'English':'Türkçe';document.title=d.dataset[l];try{localStorage.dil=l}catch{};window.dilDegisti&&dilDegisti()};let l;try{l=localStorage.dil}catch{}s(new URLSearchParams(location.search).get('lang')||l||((navigator.language||'tr').startsWith('tr')?'tr':'en'));q('#dil').onclick=()=>s(d.lang==='tr'?'en':'tr')'''
+I=lambda t,e:f'<span lang="tr">{t}</span><span lang="en">{e}</span>'
+def kafa(tr,en,ek=''):return f'''<!doctype html>
+<html lang="tr" data-tr="{tr}" data-en="{en}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{tr}</title><meta name="theme-color" content="#2a1512"><link rel="icon" href="img/ikon.png"><link rel="stylesheet" href="stil.css">{ek}</head>'''
+ALT=f'''<footer><div class="ic"><a href="gizlilik.html">{I('Gizlilik politikası','Privacy policy')}</a><a href="destek.html">{I('Destek','Support')}</a><a href="reklam-bildir.html">{I('Reklam bildir','Report an ad')}</a><a href="mailto:{M}">{M}</a><span>© 2026 alperencodes</span></div></footer>'''
 def sayfa(f,tr,en,TR,EN):
-    nav=''.join(f'<a href="{u}"><span lang="tr">{a}</span><span lang="en">{b}</span></a>' for u,a,b in N)
-    open(f,'w',encoding='utf8').write(f'''<!doctype html>
-<html lang="tr" data-tr="{tr} | Cıvata Ligi" data-en="{en} | Cıvata Ligi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{tr} | Cıvata Ligi</title><style>{CSS}</style></head>
-<body><header><div><b><a href="./" style="color:inherit;text-decoration:none">Cıvata Ligi</a></b>{nav}<button id="dil" type="button">English</button></div></header>
-<main><div lang="tr"><h1>{tr}</h1>{TR}</div><div lang="en"><h1>{en}</h1>{EN}</div></main>
-<footer>© 2026 alperencodes</footer><script>{JS}</script></body></html>
+    open(f,'w',encoding='utf8').write(kafa(tr+' | Cıvata Ligi',en+' | Cıvata Ligi')+f'''
+<body class="duz"><header class="ust"><div class="ic"><a class="ev" href="./">Cıvata Ligi</a><button class="dil" id="dil" type="button">English</button></div></header><div class="bariyer"></div>
+<main class="sayfa"><div class="ic"><div lang="tr"><h1>{tr}</h1>{TR}</div><div lang="en"><h1>{en}</h1>{EN}</div></div></main>{ALT}<script>{JS}</script></body></html>
 ''')
 sayfa('gizlilik.html','Gizlilik politikası','Privacy policy',f'''<p>Son güncelleme: 26 Aralık 2026</p>
 <p>Cıvata Ligi'ni alperencodes geliştiriyor. Oyunda üyelik yok. Adını, e-postanı, rehberini ya da konumunu istemiyoruz ve kendi sunucumuzda oyuncu verisi tutmuyoruz.</p>
@@ -40,5 +39,9 @@ sayfa('destek.html','Destek','Support',f'''<p>Bir hata gördüysen ya da satın 
 <h2>I changed phones</h2><p>The save lives on the phone and is not tied to an account. It moves to a new phone only through the phone's own backup. Bolt packs bought earlier cannot be restored on the new phone.</p>
 <h2>Refunds</h2><p>Refunds are handled by the store that took the payment: <a href="https://support.google.com/googleplay/answer/2479637">Google Play</a> or the <a href="https://reportaproblem.apple.com">App Store</a>.</p>''')
 sayfa('reklam-bildir.html','Reklam bildir','Report an ad',f'''<p>Uygunsuz ya da yaşa uygun olmayan bir reklam gördüysen {A} adresine yaz. Şunları ekle:</p><ul><li>Reklamın ekran görüntüsü ya da reklamı veren firmanın adı</li><li>Gördüğün tarih ve yaklaşık saat</li><li>Telefonunun modeli</li></ul><p>Reklamı inceler, gerekirse AdMob'da engelleriz. Reklamın üzerindeki bilgi simgesinden Google'a da doğrudan bildirebilirsin.</p>''',f'''<p>If you saw an inappropriate ad, or one that is not suitable for the player's age, write to {A}. Please include:</p><ul><li>A screenshot of the ad or the advertiser's name</li><li>The date and approximate time</li><li>Your phone model</li></ul><p>We review it and block it in AdMob if needed. You can also report it directly to Google from the information icon on the ad.</p>''')
-sayfa('index.html','Robot dövüşü','Robot fighting game','<p><img src="kapak.png" width="1024" height="500" alt="Cıvata Ligi, arenada Kuzgun Ana"></p><p>60 robottan birini seç, arenaya çık, rakiplerini hurdaya çevir. Hikâye, kule savaşı, turnuva ve 24 robotluk büyük kapışma var. İnternetin yokken de oynanır.</p>','<p><img src="kapak.png" width="1024" height="500" alt="Cıvata Ligi, the robot Kuzgun Ana in the arena"></p><p>Pick one of 60 robots, enter the arena and turn your rivals into scrap. There is a story, a tower battle, a tournament and a 24-robot brawl. It also plays offline. The game is in Turkish.</p>')
+import re
+t=open('index.sablon.html',encoding='utf8').read()
+t=re.sub(r'\{\{(.*?)\|\|(.*?)\}\}',lambda m:I(m[1],m[2]),t,flags=re.S)
+ek='<meta name="description" content="60 robotla arena dövüşü. İnternetsiz oynanır."><meta property="og:title" content="Cıvata Ligi"><meta property="og:description" content="60 robotla arena dövüşü. İnternetsiz oynanır."><meta property="og:image" content="https://alpcelebi.github.io/civata-ligi/img/paylas.jpg">'
+open('index.html','w',encoding='utf8').write(kafa('Cıvata Ligi | Robot dövüşü','Cıvata Ligi | Robot fighting game',ek)+t.replace('@@ALT',ALT).replace('@@ROBOT',open('robotlar.json',encoding='utf8').read()).replace('@@JS',JS))
 open('.nojekyll','w').close();print('hazır')
