@@ -20,10 +20,7 @@ Expo Go'da çalışmaz (reklam ve gömülü motor yerel kod ister).
 `npm test`, `npm run typecheck`, `npm run engine`
 
 ## Reklam kimlikleri
-Şu an Google'ın herkese açık test kimlikleri var (Android ve iPhone). `production` derlemesi test kimliğiyle bilerek hata verir.
-Gerçek kimlikler gelince:
-- `app.json`: hem `react-native-google-mobile-ads` hem `withStoreRules` içindeki `androidAppId` / `iosAppId`
-- EAS ortam değişkenleri: `EXPO_PUBLIC_ADMOB_REWARDED_ANDROID`, `EXPO_PUBLIC_ADMOB_REWARDED_IOS`
+Test derlemesi Google'ın test reklamını, `production` derlemesi `eas.json` içindeki gerçek birimleri kullanır.
 
 iPhone'da kullanıcı takibi yok: takip izni sorulmaz, yalnız kişiselleştirilmemiş reklam istenir. App Store gizlilik formu buna göre doldurulur.
 

@@ -21,11 +21,8 @@ App Store hazır fiyat basamakları kullanır, oradaki en yakın tutarı seç.
 
 ## 2. Reklam kimlikleri
 
-AdMob'da "Cıvata Ligi" adıyla iki uygulama (Android, iOS), her birinde bir ödüllü reklam birimi.
-- Uygulama kimlikleri (`~` içeren): `app.json`, iki yerde
-- Reklam birimi kimlikleri (`/` içeren): `eas.json` > `build.production.env` içinde `EXPO_PUBLIC_ADMOB_REWARDED_ANDROID` ve `EXPO_PUBLIC_ADMOB_REWARDED_IOS`
-
-`production` derlemesi test kimliğiyle bilerek durur.
+AdMob'da "Cıvata Ligi" Android ve iOS uygulamaları açıldı, kimlikler `app.json` ve `eas.json` içinde. Test APK'sı (`preview`) test reklamı, mağaza derlemesi (`production`) gerçek reklam gösterir. Gerçek reklama kendin tıklama, hesap kapanabilir.
+Uygulama mağazada yayınlanınca AdMob'dan mağaza kaydına bağla, incelemesi bitene kadar reklam sınırlı gelir.
 
 Oyuncu reklamdan maç kazancı kadar cıvata alır (en az 150, en çok 500), günde en çok 15 kez. Sayılar `src/domain/rewardPolicy.ts` içinde.
 
