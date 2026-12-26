@@ -65,6 +65,11 @@
         "CFBundleDevelopmentRegion": "tr",
         "CFBundleDisplayName": "Cıvata Ligi"
       }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "fd76ad80-87d6-4f35-bb6b-bb1e6afb427e"
+      }
     }
   }
 }
