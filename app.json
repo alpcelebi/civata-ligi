@@ -1,0 +1,70 @@
+{
+  "expo": {
+    "name": "Cıvata Ligi",
+    "slug": "boltborn",
+    "version": "1.0.0",
+    "orientation": "default",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#2a1512",
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "android": {
+      "package": "com.alperencodes.civataligi",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon-fg.png",
+        "backgroundColor": "#d8391f"
+      },
+      "permissions": [
+        "android.permission.VIBRATE"
+      ],
+      "predictiveBackGestureEnabled": false,
+      "blockedPermissions": [
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ]
+    },
+    "plugins": [
+      "expo-sqlite",
+      "expo-localization",
+      [
+        "expo-iap",
+        {
+          "android": {
+            "store": "play"
+          }
+        }
+      ],
+      "./plugins/withGameEngine",
+      [
+        "react-native-google-mobile-ads",
+        {
+          "androidAppId": "ca-app-pub-3940256099942544~3347511713",
+          "iosAppId": "ca-app-pub-3940256099942544~1458002511",
+          "delayAppMeasurementInit": true
+        }
+      ],
+      [
+        "./plugins/withStoreRules",
+        {
+          "admob": {
+            "androidAppId": "ca-app-pub-3940256099942544~3347511713",
+            "iosAppId": "ca-app-pub-3940256099942544~1458002511"
+          }
+        }
+      ]
+    ],
+    "ios": {
+      "bundleIdentifier": "com.alperencodes.civataligi",
+      "supportsTablet": false,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "CFBundleDevelopmentRegion": "tr",
+        "CFBundleDisplayName": "Cıvata Ligi"
+      }
+    }
+  }
+}

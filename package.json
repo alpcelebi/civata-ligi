@@ -1,0 +1,38 @@
+{
+  "name": "civata-ligi",
+  "version": "1.0.0",
+  "main": "index.ts",
+  "dependencies": {
+    "expo": "~58.1.5",
+    "expo-build-properties": "~58.0.12",
+    "expo-iap": "6.8.1",
+    "expo-keep-awake": "~58.0.4",
+    "expo-localization": "~58.0.5",
+    "expo-navigation-bar": "~58.0.4",
+    "expo-sqlite": "~58.0.20",
+    "expo-status-bar": "~58.0.6",
+    "expo-system-ui": "~58.0.7",
+    "react": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-google-mobile-ads": "17.6.1",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-webview": "14.0.1"
+  },
+  "devDependencies": {
+    "@fontsource/saira-condensed": "^6.0.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "~19.3.0",
+    "esbuild": "^0.28.2",
+    "three": "^0.170.0",
+    "tsx": "^4.23.16",
+    "typescript": "~6.0.3"
+  },
+  "scripts": {
+    "start": "expo start --dev-client",
+    "engine": "python3 engine/build.py",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "apk": "eas build -p android --profile preview"
+  },
+  "private": true
+}

@@ -1,0 +1,47 @@
+== UYGULAMA ADI (en fazla 30) ==
+Cıvata Ligi: Robot Dövüşü
+
+== KISA AÇIKLAMA (en fazla 80) ==
+60 robottan birini seç, arenaya çık, rakiplerini hurdaya çevir.
+
+== TAM AÇIKLAMA (en fazla 4000) ==
+Testere Nuri keser, biçer, özür dilemez. Kutup klimayı hep on altıda tutar. Gıdak'ın yumurtasına basarsan patlar. Cıvata Ligi'nde böyle 60 robot var, hepsi de arenada karşına çıkabilir.
+
+Birini seçip dövüşmeye başlıyorsun. Kazandıkça cıvata topluyor, garajına yeni robotlar katıyorsun. Her robotun kendi kalkanı ve iki özel gücü var, ultisi dolunca da ortalık karışıyor. Robotunu güçlendirirken türüne uyan parçaları seçersen aynı cıvatayla daha çok güç alırsın.
+
+Oyun modları
+
+Hikâye: 6 hikâye, toplam 350 bölüm. Verdiğin cevaplar sonrasını değiştiriyor. İlk bölümde yendiğin Kepçe'yi yerden kaldırırsan, birkaç sokak sonra pusuya düştüğünde yardımına geliyor.
+
+Kule savaşı: 3'e 3. Önce ön kuleyi, sonra ana kuleyi yık.
+
+Büyük kapışma: 24 robot aynı anda arenada, sona bir tanesi kalıyor.
+
+Turnuva: 4, 8, 16 ya da 32 robot. Kaybeden eleniyor.
+
+Dev avı: Üç robot birleşip bir devi indirmeye çalışıyor.
+
+Kule: 30 kat, her katın kuralı ayrı. Bir katta ışıklar sönüyor, bir başkasında yerden lav fışkırıyor.
+
+İki kişi: Aynı telefonda arkadaşınla karşılıklı oyna.
+
+Bunların dışında 1'e 1, 4'e 4 takım savaşı, lig ve dalga dalga gelen hurda akını var.
+
+Kontroller
+
+Sol başparmağınla yürü, sağ başparmağınla vur. Güçleri sürükleyip bırakarak nişan alabilirsin. Kalkana dokununca atılır, basılı tutunca blok yaparsın. Rakibin vuruşunu tam zamanında karşılarsan sersemler.
+
+İnternetin yokken de oynayabilirsin. Reklam izlemek sana kalmış: izlersen fazladan cıvata alırsın, izlemezsen maçın ortasında karşına reklam çıkmaz.
+
+Dört zorluk seviyesi var. Efsane'yi seçersen önce garajını biraz doldur.
+
+== SÜRÜM NOTU (en fazla 500) ==
+Cıvata Ligi'nin ilk sürümü. 60 robot, 350 bölümlük hikâye ve 11 oyun modu hazır. Bir hata görürsen ya da bir robotu fazla güçlü bulursan bize yaz.
+
+== KATEGORİ ==
+Oyun > Aksiyon
+
+== YEDEK SEÇENEKLER ==
+Ad: Cıvata Ligi: Robot Arenası
+Kısa açıklama: Testere Nuri özür dilemez. 60 robotla dövüş, garajını doldur.
+
